@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Track App Vault</title>
+    <meta
+      name="description"
+      content="A private-feeling download vault for Track app releases and updates."
+    />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f7f9ff;
+        --ink: #161c22;
+        --muted: #4d5348;
+        --sage: #506447;
+        --sage-soft: #d2eac5;
+        --oat: #ece2c9;
+        --clay: #b7836d;
+        --card: #ffffff;
+        --line: #d9ded7;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      main {
+        width: min(980px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 36px 0;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-bottom: 34px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .brand img {
+        width: 54px;
+        height: 54px;
+        border-radius: 16px;
+      }
+
+      .wordmark {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 36px;
+        line-height: 1;
+        color: var(--sage);
+      }
+
+      .tag {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+
+      .pill {
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        color: var(--sage);
+        font-weight: 700;
+        padding: 9px 13px;
+        background: rgba(255, 255, 255, 0.72);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 24px;
+        box-shadow: 0 18px 50px rgba(80, 100, 71, 0.08);
+      }
+
+      h1 {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(34px, 7vw, 68px);
+        line-height: 0.96;
+        letter-spacing: 0;
+        margin: 0 0 18px;
+        color: var(--sage);
+      }
+
+      p {
+        color: var(--muted);
+        line-height: 1.65;
+        margin: 0;
+      }
+
+      .download {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 50px;
+        margin-top: 24px;
+        border-radius: 999px;
+        background: var(--sage);
+        color: white;
+        text-decoration: none;
+        font-weight: 800;
+        padding: 0 22px;
+      }
+
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 22px;
+      }
+
+      .meta div {
+        border-radius: 8px;
+        background: #f5f1e8;
+        padding: 13px;
+      }
+
+      .label {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+      }
+
+      .value {
+        display: block;
+        margin-top: 5px;
+        color: var(--ink);
+        font-weight: 800;
+      }
+
+      .updates {
+        display: grid;
+        gap: 12px;
+      }
+
+      .update {
+        border-left: 4px solid var(--clay);
+        padding-left: 14px;
+      }
+
+      .update strong {
+        display: block;
+        color: var(--ink);
+        margin-bottom: 4px;
+      }
+
+      footer {
+        margin-top: 22px;
+        color: var(--muted);
+        font-size: 13px;
+      }
+
+      @media (max-width: 760px) {
+        header,
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        header {
+          align-items: flex-start;
+        }
+
+        .pill {
+          align-self: flex-start;
+        }
+
+        .meta {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="./assets/track-icon.png" alt="Track app icon" />
+          <div>
+            <div class="wordmark">track</div>
+            <div class="tag">your calm daily rhythm app vault</div>
+          </div>
+        </div>
+        <div class="pill">Latest: v1.0.1</div>
+      </header>
+
+      <section class="hero">
+        <div class="panel">
+          <h1>Track App Vault</h1>
+          <p>
+            Download the newest Track Android build here. This version includes the React Native
+            daily planner UI, prayer and study anchors, phone debloat tools, and step counting with
+            Vivo Y1s-friendly motion fallback.
+          </p>
+          <a class="download" href="./downloads/Track-1.0.1-release.apk" download>
+            Download Track APK
+          </a>
+
+          <div class="meta">
+            <div>
+              <span class="label">Android package</span>
+              <span class="value">com.track.app</span>
+            </div>
+            <div>
+              <span class="label">APK size</span>
+              <span class="value">44.27 MB</span>
+            </div>
+            <div>
+              <span class="label">Version</span>
+              <span class="value">1.0.1</span>
+            </div>
+            <div>
+              <span class="label">Permission</span>
+              <span class="value">Activity recognition</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="panel updates">
+          <div class="update">
+            <strong>Current release</strong>
+            <p>Signed release APK with bundled offline JavaScript and Track icon assets.</p>
+          </div>
+          <div class="update">
+            <strong>Step counting</strong>
+            <p>Uses Android step sensor first, then switches to accelerometer fallback.</p>
+          </div>
+          <div class="update">
+            <strong>Next update slot</strong>
+            <p>Future APKs can be added to this vault as new download cards.</p>
+          </div>
+        </aside>
+      </section>
+
+      <footer>
+        Built for Track. Keep this page simple: latest APK first, older updates later.
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+# Dependencies
+node_modules/
+
+# Local tooling and SDK downloads
+.tooling/
+track-native/.tooling/
+*.msi
+*.zip
+
+# React Native / Android generated output
+.gradle/
+android/.gradle/
+**/android/.gradle/
+**/android/app/build/
+**/android/build/
+**/build/
+
+# Expo/web cache from earlier experiments
+.expo/
+dist-web/
+track-rn/dist/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+*.log
+
+# Keep release APKs that are intentionally published in the vault.
+!docs/downloads/*.apk
