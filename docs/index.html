@@ -35,9 +35,28 @@
       }
 
       main {
-        width: min(980px, calc(100% - 32px));
+        width: min(1040px, calc(100% - 28px));
         margin: 0 auto;
-        padding: 36px 0;
+        padding: 22px 0 36px;
+      }
+
+      .top-download {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin: 0 -14px 24px;
+        padding: 12px 14px;
+        background: rgba(247, 249, 255, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(217, 222, 215, 0.8);
+      }
+
+      .top-download strong {
+        color: var(--sage);
       }
 
       header {
@@ -97,6 +116,36 @@
         box-shadow: 0 18px 50px rgba(80, 100, 71, 0.08);
       }
 
+      .phone-card {
+        display: grid;
+        gap: 16px;
+        min-height: 100%;
+        background: linear-gradient(180deg, #ffffff 0%, #f6f2e8 100%);
+      }
+
+      .app-tile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 14px;
+        background: rgba(255, 255, 255, 0.75);
+      }
+
+      .app-tile img {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+        box-shadow: 0 12px 26px rgba(80, 100, 71, 0.18);
+      }
+
+      .app-name {
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 28px;
+        color: var(--sage);
+      }
+
       h1 {
         font-family: Georgia, "Times New Roman", serif;
         font-size: clamp(34px, 7vw, 68px);
@@ -117,14 +166,38 @@
         align-items: center;
         justify-content: center;
         gap: 10px;
-        min-height: 50px;
+        min-height: 58px;
         margin-top: 24px;
         border-radius: 999px;
         background: var(--sage);
         color: white;
         text-decoration: none;
-        font-weight: 800;
-        padding: 0 22px;
+        font-size: 18px;
+        font-weight: 900;
+        padding: 0 26px;
+        box-shadow: 0 18px 34px rgba(80, 100, 71, 0.24);
+      }
+
+      .download:hover,
+      .download:focus-visible {
+        background: #43563b;
+      }
+
+      .download.secondary {
+        min-height: 44px;
+        margin-top: 10px;
+        background: transparent;
+        color: var(--sage);
+        border: 1px solid var(--line);
+        box-shadow: none;
+        font-size: 14px;
+      }
+
+      .download-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        align-items: center;
       }
 
       .meta {
@@ -194,11 +267,28 @@
         .meta {
           grid-template-columns: 1fr;
         }
+
+        .top-download {
+          position: static;
+          align-items: stretch;
+          flex-direction: column;
+        }
+
+        .download {
+          width: 100%;
+        }
       }
     </style>
   </head>
   <body>
     <main>
+      <div class="top-download">
+        <span><strong>Track v1.0.1</strong> is ready for Android.</span>
+        <a class="download" href="./downloads/Track-1.0.1-release.apk" download>
+          Download APK
+        </a>
+      </div>
+
       <header>
         <div class="brand">
           <img src="./assets/track-icon.png" alt="Track app icon" />
@@ -218,9 +308,17 @@
             daily planner UI, prayer and study anchors, phone debloat tools, and step counting with
             Vivo Y1s-friendly motion fallback.
           </p>
-          <a class="download" href="./downloads/Track-1.0.1-release.apk" download>
-            Download Track APK
-          </a>
+          <div class="download-row">
+            <a class="download" href="./downloads/Track-1.0.1-release.apk" download>
+              Tap to Download Track APK
+            </a>
+            <a
+              class="download secondary"
+              href="https://github.com/folarin15/Track_by_me_for_me/raw/main/docs/downloads/Track-1.0.1-release.apk"
+            >
+              Backup download link
+            </a>
+          </div>
 
           <div class="meta">
             <div>
@@ -242,7 +340,14 @@
           </div>
         </div>
 
-        <aside class="panel updates">
+        <aside class="panel phone-card">
+          <div class="app-tile">
+            <img src="./assets/track-icon.png" alt="" />
+            <div>
+              <div class="app-name">track</div>
+              <p>Daily rhythm planner</p>
+            </div>
+          </div>
           <div class="update">
             <strong>Current release</strong>
             <p>Signed release APK with bundled offline JavaScript and Track icon assets.</p>
@@ -252,8 +357,8 @@
             <p>Uses Android step sensor first, then switches to accelerometer fallback.</p>
           </div>
           <div class="update">
-            <strong>Next update slot</strong>
-            <p>Future APKs can be added to this vault as new download cards.</p>
+            <strong>How to install</strong>
+            <p>Download the APK, open it on your phone, allow install from browser/files if Android asks, then tap Enable Step Counting inside Track.</p>
           </div>
         </aside>
       </section>
